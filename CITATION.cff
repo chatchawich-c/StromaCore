@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use StromaCore in your research, please cite it using the metadata from this file."
+title: "StromaCore"
+version: "0.1.0"
+date-released: "2026-11-26"
+license: Apache-2.0
+authors:
+  - family-names: "Chaihong"
+    given-names: "Chatchawich"
+    orcid: "https://orcid.org/0009-0000-7379-5738"
+    affiliation: "Prince of Songkla University"
+keywords:
+  - rust
+  - pyo3
+  - tabular-ml
+  - state-space-models
+  - conformal-prediction
+abstract: >
+  Pure-Rust 4-stratum tabular and sequence engine engineered under strict resource
+  budgets (< 5 MiB wheel, <= 150.0 MiB RSS, no_std inference), supported by the EU
+  Erasmus+ CBHE ECO-WIND project (Grant No. ERASMUS-EDU-2025-CBHE-101177220).

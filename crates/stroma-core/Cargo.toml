@@ -1,0 +1,19 @@
+[package]
+name = "stroma-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Pure-Rust 4-Stratum Tabular & Sequence Engine (std + no_std)"
+
+[features]
+default = ["std", "sequence", "distributional", "online"]
+std = []
+sequence = []
+distributional = []
+online = []
+survival = []
+
+[dependencies]
+libm = "0.2"

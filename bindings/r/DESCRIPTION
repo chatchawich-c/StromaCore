@@ -1,0 +1,4 @@
+Package: stromacorer
+Title: Pure-Rust 4-Stratum Tabular & Sequence Engine
+Version: 0.1.0
+License: MIT | file LICENSE

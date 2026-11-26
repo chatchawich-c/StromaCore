@@ -1,0 +1,9 @@
+target/
+site/
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.whl
+.DS_Store
