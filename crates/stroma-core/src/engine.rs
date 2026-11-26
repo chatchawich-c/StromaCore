@@ -51,6 +51,8 @@ pub struct StromaModel {
     pub config: StromaConfig,
     pub n_features: usize,
     pub gate_mask: Vec<f64>,
+    pub feature_importances: Vec<f64>,
+    pub feature_bounds: Vec<(f64, f64)>,
     pub global_mu: Option<GlobalSplineBasis>,
     pub mu_trees: Vec<ObliqueObliviousTree>,
     pub sigma_trees: Vec<ObliqueObliviousTree>,
@@ -67,6 +69,20 @@ impl StromaModel {
         let mut mu = vec![0.0; n];
         let mut log_s = vec![0.0; n];
         let mut gains = vec![0.0; p];
+        let mut feature_bounds = vec![(0.0, 1.0); p];
+        if n > 0 {
+            for (j, bound) in feature_bounds.iter_mut().enumerate() {
+                let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
+                for row in x {
+                    lo = lo.min(row[j]);
+                    hi = hi.max(row[j]);
+                }
+                if (hi - lo).abs() < 1e-12 {
+                    hi = lo + 1.0;
+                }
+                *bound = (lo, hi);
+            }
+        }
         let global_mu = if config.use_global_basis && n > 0 && p > 0 {
             let (mut g0, mut h0) = (vec![0.0; n], vec![0.0; n]);
             for i in 0..n {
@@ -82,6 +98,15 @@ impl StromaModel {
                 6,
                 config.lambda,
             );
+            let rc = gb.n_knots.saturating_sub(2);
+            for (j, (lo, hi)) in feature_bounds.iter().enumerate() {
+                let span = (hi - lo).max(1e-6);
+                let mut sp_norm = gb.w_lin[j].abs() * span;
+                for r in 0..rc {
+                    sp_norm += gb.alphas[j * rc + r].abs();
+                }
+                gains[j] += sp_norm;
+            }
             let view = gb.as_view();
             for i in 0..n {
                 mu[i] = view.predict_row(&x[i]);
@@ -159,6 +184,14 @@ impl StromaModel {
                 *m *= p as f64;
             }
         }
+        let total_gain: f64 = gains.iter().sum();
+        let feature_importances = if total_gain > 1e-12 {
+            gains.iter().map(|&g| g / total_gain).collect()
+        } else if p > 0 {
+            vec![1.0 / p as f64; p]
+        } else {
+            Vec::new()
+        };
         let mut order: Vec<(f64, usize)> = gains
             .iter()
             .copied()
@@ -200,6 +233,8 @@ impl StromaModel {
             config,
             n_features: p,
             gate_mask,
+            feature_importances,
+            feature_bounds,
             global_mu,
             mu_trees,
             sigma_trees,
@@ -221,21 +256,43 @@ impl StromaModel {
         ]
     }
 
-    fn base_predict_row(&self, x: &[f64]) -> (f64, f64, usize) {
+    pub fn ood_score_row(&self, x: &[f64]) -> f64 {
+        let len = x.len().min(self.feature_bounds.len());
+        let mut sq = 0.0;
+        for (j, &xj) in x[..len].iter().enumerate() {
+            let (lo, hi) = self.feature_bounds[j];
+            let span = (hi - lo).max(1e-6);
+            if xj < lo {
+                let d = (lo - xj) / span;
+                sq += d * d;
+            } else if xj > hi {
+                let d = (xj - hi) / span;
+                sq += d * d;
+            }
+        }
+        libm::sqrt(sq)
+    }
+
+    fn base_components_row(&self, x: &[f64]) -> (f64, f64, f64, usize) {
         let mut z = vec![0.0; self.n_features];
         let len = x.len().min(self.n_features);
         apply_gate(&x[..len], &self.gate_mask[..len], &mut z[..len]);
-        let mut mu = self
+        let g_mu = self
             .global_mu
             .as_ref()
             .map(|g| g.as_view().predict_row(&z))
             .unwrap_or(0.0);
         let z32: Vec<f32> = z.iter().map(|&v| v as f32).collect();
         let mut last_leaf = 0usize;
+        let mut t_mu = 0.0;
         for t in &self.mu_trees {
             let v = t.as_view();
             last_leaf = v.leaf_index(&z32);
-            mu += self.config.lr * v.predict_row(&z32) as f64;
+            t_mu += self.config.lr * v.predict_row(&z32) as f64;
+        }
+        let d_ood = self.ood_score_row(x);
+        if self.global_mu.is_some() && d_ood > 0.0 {
+            t_mu /= 1.0 + 16.0 * d_ood * d_ood;
         }
         let mut log_s = self.base_log_sigma;
         if !self.sigma_trees.is_empty() {
@@ -244,15 +301,36 @@ impl StromaModel {
                 log_s += self.config.lr * t.as_view().predict_row(&z32) as f64;
             }
         }
-        (mu, libm::exp(log_s.clamp(-8.0, 8.0)), last_leaf)
+        let sigma = libm::exp(log_s.clamp(-8.0, 8.0)) * (1.0 + 0.5 * d_ood);
+        (g_mu, t_mu, sigma, last_leaf)
+    }
+
+    pub fn predict_decomposed_row(&self, x: &[f64]) -> (f64, f64, f64) {
+        let (g_mu, t_mu, _, leaf) = self.base_components_row(x);
+        let mut r_mu = if self.config.online_rls && leaf < self.rls_leaves.len() {
+            self.rls_leaves[leaf].predict(&self.rls_phi(x)) as f64
+        } else {
+            0.0
+        };
+        let d_ood = self.ood_score_row(x);
+        if self.global_mu.is_some() && d_ood > 0.0 {
+            r_mu /= 1.0 + 16.0 * d_ood * d_ood;
+        }
+        (g_mu, t_mu, r_mu)
     }
 
     pub fn predict_dist_row(&self, x: &[f64]) -> (f64, f64) {
-        let (mut mu, sigma, leaf) = self.base_predict_row(x);
-        if self.config.online_rls && leaf < self.rls_leaves.len() {
-            mu += self.rls_leaves[leaf].predict(&self.rls_phi(x)) as f64;
+        let (g_mu, t_mu, sigma, leaf) = self.base_components_row(x);
+        let mut r_mu = if self.config.online_rls && leaf < self.rls_leaves.len() {
+            self.rls_leaves[leaf].predict(&self.rls_phi(x)) as f64
+        } else {
+            0.0
+        };
+        let d_ood = self.ood_score_row(x);
+        if self.global_mu.is_some() && d_ood > 0.0 {
+            r_mu /= 1.0 + 16.0 * d_ood * d_ood;
         }
-        (mu, sigma)
+        (g_mu + t_mu + r_mu, sigma)
     }
 
     pub fn predict_row(&self, x: &[f64]) -> f64 {
@@ -270,7 +348,8 @@ impl StromaModel {
     }
 
     pub fn update_online(&mut self, x: &[f64], y_true: f64) -> (f64, f64) {
-        let (base_mu, sigma, leaf) = self.base_predict_row(x);
+        let (g_mu, t_mu, sigma, leaf) = self.base_components_row(x);
+        let base_mu = g_mu + t_mu;
         let mut mu = base_mu;
         if self.config.online_rls && leaf < self.rls_leaves.len() {
             let phi = self.rls_phi(x);
@@ -283,6 +362,25 @@ impl StromaModel {
 
     pub fn predict(&self, x: &[Vec<f64>]) -> Vec<f64> {
         x.iter().map(|r| self.predict_row(r)).collect()
+    }
+
+    pub fn ood_score(&self, x: &[Vec<f64>]) -> Vec<f64> {
+        x.iter().map(|r| self.ood_score_row(r)).collect()
+    }
+
+    pub fn predict_decomposed(&self, x: &[Vec<f64>]) -> (Vec<f64>, Vec<f64>, Vec<f64>) {
+        let (mut gv, mut tv, mut rv) = (
+            Vec::with_capacity(x.len()),
+            Vec::with_capacity(x.len()),
+            Vec::with_capacity(x.len()),
+        );
+        for r in x {
+            let (g, t, rl) = self.predict_decomposed_row(r);
+            gv.push(g);
+            tv.push(t);
+            rv.push(rl);
+        }
+        (gv, tv, rv)
     }
 
     pub fn predict_dist(&self, x: &[Vec<f64>]) -> (Vec<f64>, Vec<f64>) {

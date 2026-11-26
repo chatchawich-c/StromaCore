@@ -75,6 +75,24 @@ impl PyStromaModel {
         Ok(Self { inner })
     }
 
+    #[getter]
+    fn feature_importances<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        self.inner
+            .feature_importances
+            .clone()
+            .into_pyarray_bound(py)
+    }
+
+    #[getter]
+    fn gate_mask<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f64>> {
+        self.inner.gate_mask.clone().into_pyarray_bound(py)
+    }
+
+    #[getter]
+    fn n_features(&self) -> usize {
+        self.inner.n_features
+    }
+
     fn predict<'py>(
         &self,
         py: Python<'py>,
@@ -88,6 +106,45 @@ impl PyStromaModel {
             .collect();
         let preds = py.allow_threads(|| self.inner.predict(&xv));
         preds.into_pyarray_bound(py)
+    }
+
+    fn ood_score<'py>(
+        &self,
+        py: Python<'py>,
+        x: PyReadonlyArray2<'_, f64>,
+    ) -> Bound<'py, PyArray1<f64>> {
+        let xv: Vec<Vec<f64>> = x
+            .as_array()
+            .rows()
+            .into_iter()
+            .map(|r| r.to_vec())
+            .collect();
+        let scores = py.allow_threads(|| self.inner.ood_score(&xv));
+        scores.into_pyarray_bound(py)
+    }
+
+    #[allow(clippy::type_complexity)]
+    fn predict_decomposed<'py>(
+        &self,
+        py: Python<'py>,
+        x: PyReadonlyArray2<'_, f64>,
+    ) -> (
+        Bound<'py, PyArray1<f64>>,
+        Bound<'py, PyArray1<f64>>,
+        Bound<'py, PyArray1<f64>>,
+    ) {
+        let xv: Vec<Vec<f64>> = x
+            .as_array()
+            .rows()
+            .into_iter()
+            .map(|r| r.to_vec())
+            .collect();
+        let (g, t, r) = py.allow_threads(|| self.inner.predict_decomposed(&xv));
+        (
+            g.into_pyarray_bound(py),
+            t.into_pyarray_bound(py),
+            r.into_pyarray_bound(py),
+        )
     }
 
     fn predict_dist<'py>(

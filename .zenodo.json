@@ -2,7 +2,7 @@
   "title": "StromaCore: Pure-Rust 4-Stratum Tabular & Sequence Engine",
   "upload_type": "software",
   "license": "Apache-2.0",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pure-Rust 4-stratum tabular and sequence engine combining multi-timescale diagonal SSMs, monotonic I-spline global bases, sparse oblique oblivious trees with O(1) online RLS leaves, and distributional natural-gradient boosting with online adaptive conformal inference (ACI). Supported by the EU Erasmus+ CBHE ECO-WIND project (Grant No. ERASMUS-EDU-2025-CBHE-101177220).",
   "creators": [
     {
