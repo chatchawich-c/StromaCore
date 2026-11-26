@@ -1,5 +1,7 @@
 # StromaCore v0.1.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572199.svg)](https://doi.org/10.5281/zenodo.24572199) [![PyPI version](https://badge.fury.io/py/stromacore.svg)](https://pypi.org/project/stromacore/)
+
 Pure-Rust 4-Stratum Tabular & Sequence Engine (`stroma-core`, `stromacore`, `stromacorer`) with `#![no_std]` inference support.
 
 | Metric | Budget | Verified v0.1.0 |
