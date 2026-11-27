@@ -1,22 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="44" viewBox="0 0 640 44">
 <rect width="100%" height="100%" fill="#ffffff" rx="6"/>
-<text x="16" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">StromaCore (p50 ms)</text>
-<text x="16" y="55" font-family="sans-serif" font-size="11" fill="#334155">StromaCore: Oblique Tabular</text>
-<rect x="270" y="42" width="32.2" height="18" fill="#2563eb" rx="3"/>
-<text x="308.2" y="55" font-family="sans-serif" font-size="11" fill="#0f172a">94.045 ms</text>
-<text x="16" y="87" font-family="sans-serif" font-size="11" fill="#334155">StromaCore: OOD Extrapolation</text>
-<rect x="270" y="74" width="32.2" height="18" fill="#2563eb" rx="3"/>
-<text x="308.2" y="87" font-family="sans-serif" font-size="11" fill="#0f172a">94.045 ms</text>
-<text x="16" y="119" font-family="sans-serif" font-size="11" fill="#334155">StromaCore: Distributional + ACI (</text>
-<rect x="270" y="106" width="280.0" height="18" fill="#2563eb" rx="3"/>
-<text x="556.0" y="119" font-family="sans-serif" font-size="11" fill="#0f172a">817.349 ms</text>
-<text x="16" y="151" font-family="sans-serif" font-size="11" fill="#334155">StromaCore: 1D Sensor Sequence</text>
-<rect x="270" y="138" width="17.5" height="18" fill="#2563eb" rx="3"/>
-<text x="293.5" y="151" font-family="sans-serif" font-size="11" fill="#0f172a">51.228 ms</text>
-<text x="16" y="183" font-family="sans-serif" font-size="11" fill="#334155">XGBoost: Oblique Tabular</text>
-<rect x="270" y="170" width="12.6" height="18" fill="#64748b" rx="3"/>
-<text x="288.6" y="183" font-family="sans-serif" font-size="11" fill="#0f172a">36.658 ms</text>
-<text x="16" y="215" font-family="sans-serif" font-size="11" fill="#334155">LightGBM: Oblique Tabular</text>
-<rect x="270" y="202" width="24.6" height="18" fill="#64748b" rx="3"/>
-<text x="300.6" y="215" font-family="sans-serif" font-size="11" fill="#0f172a">71.724 ms</text>
+<text x="16" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">stromacore (p50 ms)</text>
 </svg>
