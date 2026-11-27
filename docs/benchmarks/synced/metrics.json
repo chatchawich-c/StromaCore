@@ -1,0 +1,63 @@
+{
+  "library": "StromaCore",
+  "version": "0.1.2",
+  "peak_rss_mib": 30.13,
+  "results": [
+    {
+      "suite": "Oblique Tabular",
+      "engine": "StromaCore",
+      "p50_ms": 94.04516400536522,
+      "p99_ms": 96.15476896695327,
+      "metric": "RMSE=0.131"
+    },
+    {
+      "suite": "OOD Extrapolation",
+      "engine": "StromaCore",
+      "p50_ms": 94.04516400536522,
+      "p99_ms": 96.15476896695327,
+      "metric": "OOD_RMSE=0.000"
+    },
+    {
+      "suite": "Distributional + ACI (alpha=0.1)",
+      "engine": "StromaCore",
+      "p50_ms": 817.3493380018044,
+      "p99_ms": 867.4580204696395,
+      "metric": "Cov=1.00, CRPS=0.089"
+    },
+    {
+      "suite": "1D Sensor Sequence",
+      "engine": "StromaCore",
+      "p50_ms": 51.227584001026116,
+      "p99_ms": 52.79640205204487,
+      "metric": "SeqRMSE=0.002"
+    },
+    {
+      "suite": "Oblique Tabular",
+      "engine": "XGBoost",
+      "p50_ms": 36.6583775030449,
+      "p99_ms": 38.3413506069337,
+      "metric": "RMSE=1.245"
+    },
+    {
+      "suite": "Oblique Tabular",
+      "engine": "LightGBM",
+      "p50_ms": 71.7237409990048,
+      "p99_ms": 135.24097686837194,
+      "metric": "RMSE=1.684"
+    },
+    {
+      "suite": "Oblique Tabular",
+      "engine": "CatBoost",
+      "p50_ms": 58.358115500595886,
+      "p99_ms": 91.71143892701366,
+      "metric": "RMSE=1.029"
+    },
+    {
+      "suite": "Oblique Tabular",
+      "engine": "NGBoost",
+      "p50_ms": 406.6799845022615,
+      "p99_ms": 426.37964904046385,
+      "metric": "RMSE=3.826"
+    }
+  ]
+}
