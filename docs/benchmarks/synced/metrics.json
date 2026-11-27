@@ -1,39 +1,52 @@
 {
   "library": "StromaCore",
   "version": "0.1.2",
-  "peak_rss_mib": 188.79,
+  "peak_rss_mib": 241.84,
   "results": [
     {
+      "tier": "Tier I: Synthetic",
       "suite": "Oblique+OOD+ACI",
-      "engine": "StromaCore (Solver-Proxy)",
-      "fit_ms": 30.233,
-      "infer_p50_ms": 0.141,
-      "infer_p99_ms": 0.155,
-      "metric": "RMSE=0.517, OOD_RMSE=1.340, SeqRMSE=0.517, Cov=0.89, CRPS=0.283, ACI=30.05ms (99.5%)"
+      "engine": "StromaCore",
+      "fit_ms": 587.245,
+      "infer_p50_ms": 0.411,
+      "infer_p99_ms": 0.44,
+      "metric": "RMSE=0.264, OOD_RMSE=1.049, SeqRMSE=0.264, Cov=0.89, CRPS=0.150, ACI=30.21ms (98.7%)"
     },
     {
+      "tier": "Tier I: Synthetic",
       "suite": "Oblique+OOD+ACI",
       "engine": "XGBoost",
-      "fit_ms": 42.201,
-      "infer_p50_ms": 0.375,
-      "infer_p99_ms": 0.423,
-      "metric": "RMSE=0.901, OOD_RMSE=1.412, SeqRMSE=0.901, Cov=0.90, CRPS=0.514, ACI=40.69ms (99.1%)"
+      "fit_ms": 59.007,
+      "infer_p50_ms": 0.448,
+      "infer_p99_ms": 15.342,
+      "metric": "RMSE=0.901, OOD_RMSE=1.412, SeqRMSE=0.901, Cov=0.90, CRPS=0.514, ACI=29.03ms (98.5%)"
     },
     {
+      "tier": "Tier I: Synthetic",
       "suite": "Oblique+OOD+ACI",
       "engine": "LightGBM",
-      "fit_ms": 60.266,
-      "infer_p50_ms": 1.436,
-      "infer_p99_ms": 2.122,
-      "metric": "RMSE=1.001, OOD_RMSE=1.521, SeqRMSE=1.001, Cov=0.89, CRPS=0.558, ACI=32.89ms (95.8%)"
+      "fit_ms": 188.485,
+      "infer_p50_ms": 1.422,
+      "infer_p99_ms": 13.765,
+      "metric": "RMSE=1.001, OOD_RMSE=1.521, SeqRMSE=1.001, Cov=0.89, CRPS=0.558, ACI=22.53ms (94.1%)"
     },
     {
+      "tier": "Tier I: Synthetic",
       "suite": "Oblique+OOD+ACI",
       "engine": "CatBoost",
-      "fit_ms": 421.426,
-      "infer_p50_ms": 1.007,
-      "infer_p99_ms": 2.516,
-      "metric": "RMSE=0.703, OOD_RMSE=1.151, SeqRMSE=0.703, Cov=0.90, CRPS=0.412, ACI=43.05ms (97.7%)"
+      "fit_ms": 178.527,
+      "infer_p50_ms": 0.515,
+      "infer_p99_ms": 0.859,
+      "metric": "RMSE=0.703, OOD_RMSE=1.151, SeqRMSE=0.703, Cov=0.90, CRPS=0.412, ACI=20.52ms (97.6%)"
+    },
+    {
+      "tier": "Tier I: Synthetic",
+      "suite": "Oblique+OOD+ACI",
+      "engine": "NGBoost",
+      "fit_ms": 860.883,
+      "infer_p50_ms": 17.784,
+      "infer_p99_ms": 21.345,
+      "metric": "RMSE=2.568, OOD_RMSE=2.646, SeqRMSE=2.568, Cov=0.89, CRPS=1.556, ACI=25.19ms (58.6%)"
     }
   ]
 }
