@@ -1,15 +1,25 @@
-# StromaCore v0.1.2
+# StromaCore `v0.1.2`
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572199.svg)](https://doi.org/10.5281/zenodo.24572199) [![PyPI version](https://badge.fury.io/py/stromacore.svg)](https://pypi.org/project/stromacore/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572199.svg)](https://doi.org/10.5281/zenodo.24572199)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://chatchawich-c.github.io/StromaCore/)
+[![PyPI version](https://img.shields.io/pypi/v/stromacore.svg)](https://pypi.org/project/stromacore/)
+[![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](https://github.com/chatchawich-c/StromaCore)
 
-Pure-Rust 4-Stratum Tabular & Sequence Engine (`stroma-core`, `stromacore`, `stromacorer`) with `#![no_std]` inference support.
+## Overview
 
-| Metric | Budget | Verified v0.1.2 |
-| :--- | :--- | :--- |
-| Python Wheel (`--strip`) | `< 5.0 MiB` | `284.4 KiB` |
-| Peak Process RSS | `<= 150.0 MiB` | `26.7 MiB` |
-| Bare-Metal Target | `thumbv7em-none-eabihf` | `#![no_std]` Pass |
+High-performance Pure-Rust core library with native Python (PyO3) and R bindings for 4-stratum structural tabular/sequence learning, OOD extrapolation, and adaptive conformal inference.
 
-## Acknowledgement
+## Installation
 
-Developed by **Chatchawich Chaihong** (ORCID: `0009-0000-7379-5738`), Prince of Songkla University (during exchange at Tallinn University of Technology), under **EU Erasmus+ CBHE ECO-WIND** (Grant No. `ERASMUS-EDU-2025-CBHE-101177220`).
+```bash
+pip install stromacore
+```
+
+## Documentation & Benchmarks
+
+- **Central Benchmark Portal:** [https://chatchawich-c.github.io/CoreHub/benchmarks/](https://chatchawich-c.github.io/CoreHub/benchmarks/)
+- **Dataset Catalog (with DOIs):** [https://chatchawich-c.github.io/CoreHub/datasets/](https://chatchawich-c.github.io/CoreHub/datasets/)
+
+## Funding Attribution
+
+EU Erasmus+ CBHE **ECO-WIND** (Grant No. `ERASMUS-EDU-2025-CBHE-101177220`).
