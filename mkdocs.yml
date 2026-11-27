@@ -1,23 +1,42 @@
 site_name: StromaCore
 site_url: https://chatchawich-c.github.io/StromaCore/
 repo_url: https://github.com/chatchawich-c/StromaCore
-copyright: >
-  Copyright &copy; 2026 Chatchawich Chaihong (ORCID: 0009-0000-7379-5738) &mdash;
-  EU Erasmus+ CBHE ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220)
+copyright: 'Copyright &copy; 2026 Chatchawich Chaihong (ORCID: 0009-0000-7379-5738)
+  &mdash; EU Erasmus+ CBHE ECO-WIND (Grant No. ERASMUS-EDU-2025-CBHE-101177220)'
 theme:
   name: material
-  features: [navigation.tabs, content.code.copy]
+  palette:
+  - scheme: default
+    primary: indigo
+    accent: deep purple
+    toggle:
+      icon: material/brightness-7
+      name: Switch to dark mode
+  - scheme: slate
+    primary: indigo
+    accent: deep purple
+    toggle:
+      icon: material/brightness-4
+      name: Switch to light mode
+  features:
+  - navigation.tabs
+  - navigation.sections
+  - navigation.top
+  - search.suggest
+  - search.highlight
+  - content.code.copy
 markdown_extensions:
-  - admonition
-  - tables
-  - pymdownx.arithmatex: { generic: true }
-  - pymdownx.highlight
-  - pymdownx.inlinehilite
-  - pymdownx.superfences
+- admonition
+- tables
+- pymdownx.arithmatex:
+    generic: true
+- pymdownx.highlight
+- pymdownx.inlinehilite
+- pymdownx.superfences
 extra_javascript:
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+- https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 nav:
-  - Overview: index.md
-  - 4-Stratum Architecture: architecture.md
-  - Python & R API: api.md
-  - Benchmarks: benchmarks.md
+- Overview: index.md
+- 4-Stratum Architecture: architecture.md
+- Python & R API: api.md
+- Benchmarks: benchmarks.md
