@@ -1,11 +1,24 @@
 [workspace]
 resolver = "2"
 members = ["crates/stroma-core", "bindings/python"]
+exclude = ["bindings/r"]
 default-members = ["crates/stroma-core"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-authors = ["Chatchawich Chaihong <0009-0000-7379-5738>"]
+authors = ["Chatchawich Chaihong <6610130021@email.psu.ac.th>"]
 repository = "https://github.com/chatchawich-c/StromaCore"
+
+[workspace.dependencies]
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39"] }
+numpy = "0.22"
+rayon = "1.10"
+libm = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

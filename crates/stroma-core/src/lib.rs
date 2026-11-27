@@ -14,6 +14,9 @@ pub mod oblique_tree;
 pub mod online_rls;
 pub mod ssm;
 
+#[cfg(feature = "std")]
+pub mod cert;
+
 #[cfg(test)]
 mod tests {
     use crate::conformal_aci::OnlineAci;

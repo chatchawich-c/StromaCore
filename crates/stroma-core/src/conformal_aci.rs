@@ -37,7 +37,9 @@ impl<const W: usize> OnlineAci<W> {
             buf[j] = key;
         }
         let q_level = (1.0 - self.alpha_t).clamp(0.0, 1.0);
-        let idx = ((q_level * (self.len as f64)) as usize).min(self.len - 1);
+        let idx = (libm::ceil(q_level * ((self.len + 1) as f64)) as usize)
+            .saturating_sub(1)
+            .min(self.len - 1);
         buf[idx]
     }
 

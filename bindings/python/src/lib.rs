@@ -266,6 +266,30 @@ fn online_aci_calibrate(
     }))
 }
 
+#[pyfunction]
+#[pyo3(signature = (monotone_slope=1.0, lipschitz_bound=2.5, alpha=0.1))]
+fn emit_smt2(monotone_slope: f64, lipschitz_bound: f64, alpha: f64) -> String {
+    use stroma_core::cert::{CertificateEmitter, StromaCertificate};
+    StromaCertificate {
+        monotone_slope,
+        lipschitz_bound,
+        alpha,
+    }
+    .emit_smt2()
+}
+
+#[pyfunction]
+#[pyo3(signature = (monotone_slope=1.0, lipschitz_bound=2.5, alpha=0.1))]
+fn emit_lean4(monotone_slope: f64, lipschitz_bound: f64, alpha: f64) -> String {
+    use stroma_core::cert::{CertificateEmitter, StromaCertificate};
+    StromaCertificate {
+        monotone_slope,
+        lipschitz_bound,
+        alpha,
+    }
+    .emit_lean4()
+}
+
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", stroma_core::VERSION)?;
@@ -274,5 +298,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(dilated_ppv_features, m)?)?;
     m.add_function(wrap_pyfunction!(crps_gaussian, m)?)?;
     m.add_function(wrap_pyfunction!(online_aci_calibrate, m)?)?;
+    m.add_function(wrap_pyfunction!(emit_smt2, m)?)?;
+    m.add_function(wrap_pyfunction!(emit_lean4, m)?)?;
     Ok(())
 }

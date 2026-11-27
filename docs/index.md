@@ -1,10 +1,10 @@
-# StromaCore v0.1.1
+# StromaCore v0.1.2
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572199.svg)](https://doi.org/10.5281/zenodo.24572199) [![PyPI version](https://badge.fury.io/py/stromacore.svg)](https://pypi.org/project/stromacore/)
 
 Pure-Rust 4-Stratum Tabular & Sequence Engine (`stroma-core`, `stromacore`, `stromacorer`) with `#![no_std]` inference support.
 
-| Metric | Budget | Verified v0.1.1 |
+| Metric | Budget | Verified v0.1.2 |
 | :--- | :--- | :--- |
 | Python Wheel (`--strip`) | `< 5.0 MiB` | `284.4 KiB` |
 | Peak Process RSS | `<= 150.0 MiB` | `26.7 MiB` |

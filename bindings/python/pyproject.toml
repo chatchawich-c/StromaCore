@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "stromacore"
-version = "0.1.1"
+version = "0.1.2"
 description = "Pure-Rust 4-Stratum Tabular & Sequence Engine"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.24"]

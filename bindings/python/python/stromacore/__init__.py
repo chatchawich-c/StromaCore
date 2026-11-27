@@ -1,6 +1,14 @@
 from importlib.metadata import PackageNotFoundError, version
 from . import _core
-from ._core import StromaModelCore, crps_gaussian, dilated_ppv_features, online_aci_calibrate, ssm_transform
+from ._core import (
+    StromaModelCore,
+    crps_gaussian,
+    dilated_ppv_features,
+    emit_lean4,
+    emit_smt2,
+    online_aci_calibrate,
+    ssm_transform,
+)
 from .estimators import StromaClassifier, StromaDistributional, StromaForecaster, StromaRegressor, fit_stroma
 from .metrics import empirical_coverage, rmse
 
@@ -13,4 +21,5 @@ __all__ = [
     "__version__", "StromaModelCore", "StromaRegressor", "StromaDistributional",
     "StromaForecaster", "StromaClassifier", "fit_stroma", "ssm_transform",
     "dilated_ppv_features", "crps_gaussian", "online_aci_calibrate", "rmse", "empirical_coverage",
+    "emit_smt2", "emit_lean4",
 ]

@@ -3,6 +3,7 @@ name = "stromacore-py"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
 repository.workspace = true
 
 [lib]
@@ -10,6 +11,6 @@ name = "_core"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39"] }
-numpy = "0.22"
+pyo3.workspace = true
+numpy.workspace = true
 stroma-core = { path = "../../crates/stroma-core" }

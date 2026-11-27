@@ -64,6 +64,10 @@ pub struct StromaModel {
 
 impl StromaModel {
     pub fn fit(x: &[Vec<f64>], y: &[f64], config: StromaConfig) -> Self {
+        Self::fit_with_oof(x, y, config, true)
+    }
+
+    fn fit_with_oof(x: &[Vec<f64>], y: &[f64], config: StromaConfig, calibrate_oof: bool) -> Self {
         let n = x.len();
         let p = if n == 0 { 0 } else { x[0].len() };
         let mut mu = vec![0.0; n];
@@ -222,12 +226,36 @@ impl StromaModel {
             0.0
         };
         let mut aci = OnlineAci::<128>::new(config.alpha, config.aci_gamma);
-        for i in 0..n {
-            aci.update(
-                y[i],
-                mu[i],
-                libm::exp(if is_dist { log_s[i] } else { base_log_sigma }),
-            );
+        if calibrate_oof && is_dist && n >= 40 {
+            let k_folds = 5usize;
+            for fold in 0..k_folds {
+                let mut tr_x = Vec::with_capacity(n);
+                let mut tr_y = Vec::with_capacity(n);
+                let mut va_x = Vec::with_capacity(n / k_folds + 1);
+                let mut va_y = Vec::with_capacity(n / k_folds + 1);
+                for i in 0..n {
+                    if i % k_folds == fold {
+                        va_x.push(x[i].clone());
+                        va_y.push(y[i]);
+                    } else {
+                        tr_x.push(x[i].clone());
+                        tr_y.push(y[i]);
+                    }
+                }
+                let cal_model = Self::fit_with_oof(&tr_x, &tr_y, config.clone(), false);
+                let (mu_val, sig_val) = cal_model.predict_dist(&va_x);
+                for i in 0..mu_val.len() {
+                    aci.update(va_y[i], mu_val[i], sig_val[i]);
+                }
+            }
+        } else {
+            for i in 0..n {
+                aci.update(
+                    y[i],
+                    mu[i],
+                    libm::exp(if is_dist { log_s[i] } else { base_log_sigma }),
+                );
+            }
         }
         Self {
             config,

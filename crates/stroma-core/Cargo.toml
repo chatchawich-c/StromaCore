@@ -16,4 +16,4 @@ online = []
 survival = []
 
 [dependencies]
-libm = "0.2"
+libm.workspace = true
