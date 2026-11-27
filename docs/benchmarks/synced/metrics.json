@@ -1,1 +1,39 @@
-[]
+{
+  "library": "StromaCore",
+  "version": "0.1.2",
+  "peak_rss_mib": 188.79,
+  "results": [
+    {
+      "suite": "Oblique+OOD+ACI",
+      "engine": "StromaCore (Solver-Proxy)",
+      "fit_ms": 30.233,
+      "infer_p50_ms": 0.141,
+      "infer_p99_ms": 0.155,
+      "metric": "RMSE=0.517, OOD_RMSE=1.340, SeqRMSE=0.517, Cov=0.89, CRPS=0.283, ACI=30.05ms (99.5%)"
+    },
+    {
+      "suite": "Oblique+OOD+ACI",
+      "engine": "XGBoost",
+      "fit_ms": 42.201,
+      "infer_p50_ms": 0.375,
+      "infer_p99_ms": 0.423,
+      "metric": "RMSE=0.901, OOD_RMSE=1.412, SeqRMSE=0.901, Cov=0.90, CRPS=0.514, ACI=40.69ms (99.1%)"
+    },
+    {
+      "suite": "Oblique+OOD+ACI",
+      "engine": "LightGBM",
+      "fit_ms": 60.266,
+      "infer_p50_ms": 1.436,
+      "infer_p99_ms": 2.122,
+      "metric": "RMSE=1.001, OOD_RMSE=1.521, SeqRMSE=1.001, Cov=0.89, CRPS=0.558, ACI=32.89ms (95.8%)"
+    },
+    {
+      "suite": "Oblique+OOD+ACI",
+      "engine": "CatBoost",
+      "fit_ms": 421.426,
+      "infer_p50_ms": 1.007,
+      "infer_p99_ms": 2.516,
+      "metric": "RMSE=0.703, OOD_RMSE=1.151, SeqRMSE=0.703, Cov=0.90, CRPS=0.412, ACI=43.05ms (97.7%)"
+    }
+  ]
+}

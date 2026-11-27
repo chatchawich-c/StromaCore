@@ -1,4 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="44" viewBox="0 0 640 44">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="172" viewBox="0 0 640 172">
 <rect width="100%" height="100%" fill="#ffffff" rx="6"/>
-<text x="16" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">stromacore (p50 ms)</text>
+<text x="16" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">StromaCore (p50 ms)</text>
+<text x="16" y="55" font-family="sans-serif" font-size="11" fill="#334155">StromaCore (Solver-Proxy): Oblique</text>
+<rect x="270" y="42" width="27.5" height="18" fill="#2563eb" rx="3"/>
+<text x="303.5" y="55" font-family="sans-serif" font-size="11" fill="#0f172a">0.141 ms</text>
+<text x="16" y="87" font-family="sans-serif" font-size="11" fill="#334155">XGBoost: Oblique+OOD+ACI</text>
+<rect x="270" y="74" width="73.1" height="18" fill="#64748b" rx="3"/>
+<text x="349.1" y="87" font-family="sans-serif" font-size="11" fill="#0f172a">0.375 ms</text>
+<text x="16" y="119" font-family="sans-serif" font-size="11" fill="#334155">LightGBM: Oblique+OOD+ACI</text>
+<rect x="270" y="106" width="280.0" height="18" fill="#64748b" rx="3"/>
+<text x="556.0" y="119" font-family="sans-serif" font-size="11" fill="#0f172a">1.436 ms</text>
+<text x="16" y="151" font-family="sans-serif" font-size="11" fill="#334155">CatBoost: Oblique+OOD+ACI</text>
+<rect x="270" y="138" width="196.4" height="18" fill="#64748b" rx="3"/>
+<text x="472.4" y="151" font-family="sans-serif" font-size="11" fill="#0f172a">1.007 ms</text>
 </svg>
