@@ -2,10 +2,12 @@
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
+pub mod born_weibull;
 pub mod conformal_aci;
 pub mod dilated_conv;
 pub mod distributional;
 pub mod engine;
+pub mod fp_spectral_gap;
 pub mod gating;
 pub mod global_basis;
 pub mod math_no_std;
@@ -16,6 +18,8 @@ pub mod ssm;
 
 #[cfg(feature = "std")]
 pub mod cert;
+#[cfg(feature = "std")]
+pub use core_nonparam::theil_sen::fast_theil_sen;
 
 #[cfg(test)]
 mod tests {

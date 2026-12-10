@@ -8,6 +8,12 @@ from ._core import (
     emit_smt2,
     online_aci_calibrate,
     ssm_transform,
+    born_weibull_pdf,
+    born_weibull_cdf,
+    born_weibull_quantile,
+    born_aci_step,
+    fp_spectral_gap,
+    fast_theil_sen,
 )
 from .estimators import StromaClassifier, StromaDistributional, StromaForecaster, StromaRegressor, fit_stroma
 from .metrics import empirical_coverage, rmse
@@ -22,4 +28,6 @@ __all__ = [
     "StromaForecaster", "StromaClassifier", "fit_stroma", "ssm_transform",
     "dilated_ppv_features", "crps_gaussian", "online_aci_calibrate", "rmse", "empirical_coverage",
     "emit_smt2", "emit_lean4",
+    "born_weibull_pdf", "born_weibull_cdf", "born_weibull_quantile",
+    "born_aci_step", "fp_spectral_gap", "fast_theil_sen",
 ]

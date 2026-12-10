@@ -290,6 +290,37 @@ fn emit_lean4(monotone_slope: f64, lipschitz_bound: f64, alpha: f64) -> String {
     .emit_lean4()
 }
 
+
+#[pyfunction]
+fn born_weibull_pdf(py: Python<'_>, v: f64, k: f64, c: f64, coeffs: Vec<f64>) -> f64 {
+    py.allow_threads(|| stroma_core::born_weibull::born_weibull_pdf(v, k, c, &coeffs))
+}
+
+#[pyfunction]
+fn born_weibull_cdf(py: Python<'_>, v: f64, k: f64, c: f64, coeffs: Vec<f64>) -> f64 {
+    py.allow_threads(|| stroma_core::born_weibull::born_weibull_cdf(v, k, c, &coeffs))
+}
+
+#[pyfunction]
+fn born_weibull_quantile(py: Python<'_>, q: f64, k: f64, c: f64, coeffs: Vec<f64>) -> f64 {
+    py.allow_threads(|| stroma_core::born_weibull::born_weibull_quantile(q, k, c, &coeffs))
+}
+
+#[pyfunction]
+fn born_aci_step(py: Python<'_>, y_t: f64, alpha: f64, alpha_t: f64, eta: f64, k: f64, c: f64, coeffs: Vec<f64>) -> (f64, f64, f64, bool) {
+    py.allow_threads(|| stroma_core::born_weibull::born_aci_step(y_t, alpha, alpha_t, eta, k, c, &coeffs))
+}
+
+#[pyfunction]
+fn fp_spectral_gap(py: Python<'_>, mu_grid: Vec<f64>, dy: f64, diff_d: f64) -> (f64, f64) {
+    py.allow_threads(|| stroma_core::fp_spectral_gap::fp_spectral_gap(&mu_grid, dy, diff_d))
+}
+
+#[pyfunction]
+fn fast_theil_sen(py: Python<'_>, x: Vec<f64>, y: Vec<f64>) -> (f64, f64) {
+    py.allow_threads(|| stroma_core::fast_theil_sen(&x, &y))
+}
+
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", stroma_core::VERSION)?;
@@ -300,5 +331,11 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(online_aci_calibrate, m)?)?;
     m.add_function(wrap_pyfunction!(emit_smt2, m)?)?;
     m.add_function(wrap_pyfunction!(emit_lean4, m)?)?;
+    m.add_function(wrap_pyfunction!(born_weibull_pdf, m)?)?;
+    m.add_function(wrap_pyfunction!(born_weibull_cdf, m)?)?;
+    m.add_function(wrap_pyfunction!(born_weibull_quantile, m)?)?;
+    m.add_function(wrap_pyfunction!(born_aci_step, m)?)?;
+    m.add_function(wrap_pyfunction!(fp_spectral_gap, m)?)?;
+    m.add_function(wrap_pyfunction!(fast_theil_sen, m)?)?;
     Ok(())
 }
