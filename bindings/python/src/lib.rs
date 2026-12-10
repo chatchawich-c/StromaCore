@@ -290,7 +290,6 @@ fn emit_lean4(monotone_slope: f64, lipschitz_bound: f64, alpha: f64) -> String {
     .emit_lean4()
 }
 
-
 #[pyfunction]
 fn born_weibull_pdf(py: Python<'_>, v: f64, k: f64, c: f64, coeffs: Vec<f64>) -> f64 {
     py.allow_threads(|| stroma_core::born_weibull::born_weibull_pdf(v, k, c, &coeffs))
@@ -307,8 +306,19 @@ fn born_weibull_quantile(py: Python<'_>, q: f64, k: f64, c: f64, coeffs: Vec<f64
 }
 
 #[pyfunction]
-fn born_aci_step(py: Python<'_>, y_t: f64, alpha: f64, alpha_t: f64, eta: f64, k: f64, c: f64, coeffs: Vec<f64>) -> (f64, f64, f64, bool) {
-    py.allow_threads(|| stroma_core::born_weibull::born_aci_step(y_t, alpha, alpha_t, eta, k, c, &coeffs))
+fn born_aci_step(
+    py: Python<'_>,
+    y_t: f64,
+    alpha: f64,
+    alpha_t: f64,
+    eta: f64,
+    k: f64,
+    c: f64,
+    coeffs: Vec<f64>,
+) -> (f64, f64, f64, bool) {
+    py.allow_threads(|| {
+        stroma_core::born_weibull::born_aci_step(y_t, alpha, alpha_t, eta, k, c, &coeffs)
+    })
 }
 
 #[pyfunction]
