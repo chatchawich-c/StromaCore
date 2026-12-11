@@ -12,6 +12,7 @@ authors = ["Chatchawich Chaihong <6610130021@email.psu.ac.th>"]
 repository = "https://github.com/chatchawich-c/StromaCore"
 
 [workspace.dependencies]
+icso-core = { git = "https://github.com/chatchawich-c/icso-core.git", tag = "v0.1.0", default-features = false }
 pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39"] }
 numpy = "0.22"
 rayon = "1.10"
