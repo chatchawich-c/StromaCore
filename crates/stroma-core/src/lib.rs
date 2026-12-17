@@ -5,18 +5,22 @@ pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub mod born_hermite;
 pub mod born_weibull;
 pub mod conformal_aci;
+pub mod curved_arrhenius;
 pub mod dilated_conv;
 pub mod distributional;
 pub mod engine;
 pub mod fp_spectral_gap;
 pub mod gating;
 pub mod global_basis;
+pub mod kramers_nonasymp;
+pub mod lindblad_aging;
 pub mod math_no_std;
 pub mod metrics;
 pub mod oblique_tree;
 pub mod online_rls;
 pub mod ssm;
 pub mod tunneling_escape;
+pub mod tur_entropy;
 
 #[cfg(feature = "std")]
 pub mod cert;

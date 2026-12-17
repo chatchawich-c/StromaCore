@@ -9,7 +9,7 @@ description = "Pure-Rust 4-Stratum Tabular & Sequence Engine (std + no_std)"
 
 [features]
 default = ["std", "sequence", "distributional", "online"]
-std = ["core-nonparam/std"]
+std = ["core-nonparam/std", "core-ops/std"]
 sequence = []
 distributional = []
 online = []
@@ -17,4 +17,5 @@ survival = []
 
 [dependencies]
 libm.workspace = true
-core-nonparam = { git = "https://github.com/chatchawich-c/CoreHub.git", tag = "v0.1.4", default-features = false }
+core-nonparam = { git = "https://github.com/chatchawich-c/CoreHub.git", tag = "v0.1.5", default-features = false }
+core-ops = { git = "https://github.com/chatchawich-c/CoreHub.git", tag = "v0.1.5", default-features = false }

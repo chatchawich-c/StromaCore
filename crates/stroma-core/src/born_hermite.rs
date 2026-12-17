@@ -135,6 +135,33 @@ impl<const M: usize> BornHermiteDensity<M> {
     }
 }
 
+impl<const M: usize> crate::born_weibull::BornDensity for BornHermiteDensity<M> {
+    #[inline]
+    fn pdf(&self, x: f64) -> f64 {
+        BornHermiteDensity::pdf(self, x)
+    }
+
+    #[inline]
+    fn cdf(&self, x: f64) -> f64 {
+        let lo = self.mu - 10.0 * self.sigma;
+        if x <= lo {
+            return 0.0;
+        }
+        crate::born_weibull::simpson_integrate(|v| BornHermiteDensity::pdf(self, v), lo, x, 64)
+            .clamp(0.0, 1.0)
+    }
+
+    #[inline]
+    fn quantile(&self, q: f64) -> f64 {
+        crate::born_weibull::quantile_newton_bisect(
+            self,
+            q,
+            self.mu - 10.0 * self.sigma,
+            self.mu + 10.0 * self.sigma,
+        )
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
