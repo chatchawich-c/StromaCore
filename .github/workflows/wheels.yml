@@ -42,7 +42,7 @@ jobs:
         include:
           - { os: ubuntu-latest, exp: false }
           - { os: windows-latest, exp: false }
-          - { os: macos-latest, exp: false }
+          - { os: macos-latest, exp: true }
           - { os: macos-15-intel, exp: true }
     steps:
       - uses: actions/checkout@v4
