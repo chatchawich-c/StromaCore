@@ -1,6 +1,6 @@
 # StromaCore `v0.1.2`
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572199.svg)](https://doi.org/10.5281/zenodo.24572199)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572198.svg)](https://doi.org/10.5281/zenodo.24572198)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://chatchawich-c.github.io/StromaCore/)
 [![PyPI version](https://img.shields.io/pypi/v/stromacore.svg)](https://pypi.org/project/stromacore/)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-green.svg)](https://github.com/chatchawich-c/StromaCore)

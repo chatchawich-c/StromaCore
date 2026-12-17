@@ -7,3 +7,4 @@ __pycache__/
 *.pyd
 *.whl
 .DS_Store
+catboost_info/
